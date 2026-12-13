@@ -1,4 +1,4 @@
-# PESANIN v12
+# PESANIN v13
 
 - Tampilan bergaya Shopee: header oranye (#EE4D2D), kartu produk 2 kolom, flash sale dengan hitung mundur, voucher bergaya tiket, tab kategori bergaris bawah. Tanpa emoji; ikon memakai Lucide dan kode entitas HTML.
 - Katalog 55 produk unik, semuanya berfoto (folder images/) dan foto dipasang di kartu outlet, menu, keranjang, checkout, daftar pesanan, pelacakan, dan dashboard toko. Foto yang gagal dimuat otomatis kembali ke ilustrasi SVG.
