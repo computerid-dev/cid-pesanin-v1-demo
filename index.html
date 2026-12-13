@@ -440,7 +440,7 @@
         name: tpl.n,
         photoKey: tpl.n,
         desc: `${tpl.n} khas ${outlet.brandName} dibuat segar setiap pesanan.`,
-        category: tpl.mc,
+        category: ({ 'Kopi': 'Minuman', 'Minuman': 'Minuman', 'Roti & Kue': 'Dessert', 'Dessert': 'Dessert' })[PRODUCT_CATEGORY[tpl.n]] || 'Makanan Utama',
         svgType: tpl.svg,
         originalPrice: basePrice,
         price: finalPrice,
@@ -489,12 +489,70 @@
     return +(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))).toFixed(2);
   }
 
+  // Jenis produk (dipakai untuk tag dan filter kategori) - ditetapkan per produk, bukan per outlet.
+  const PRODUCT_CATEGORY = {
+    'Crispy Chicken Rice': 'Cepat Saji',
+    'Classic Beef Burger': 'Cepat Saji',
+    'Creamy Carbonara': 'Cepat Saji',
+    'Pepperoni Slice': 'Cepat Saji',
+    'French Fries': 'Cepat Saji',
+    'Cheeseburger Roti Wijen': 'Cepat Saji',
+    'Cheesy Fries': 'Cepat Saji',
+    'Es Kopi Susu Gula Aren': 'Kopi',
+    'Hot Caffe Latte': 'Kopi',
+    'Black Americano': 'Kopi',
+    'Caramel Latte': 'Kopi',
+    'Es Teh Manis Jumbo': 'Minuman',
+    'Es Jeruk Peras': 'Minuman',
+    'Ice Lemon Tea': 'Minuman',
+    'Classic Jasmine Tea': 'Minuman',
+    'Brown Sugar Boba Milk': 'Minuman',
+    'Mango Yakult Breeze': 'Minuman',
+    'Strawberry Milk Boba': 'Minuman',
+    'Matcha Cheese Foam': 'Minuman',
+    'Butter Croissant': 'Roti & Kue',
+    'Almond Butter Croissant': 'Roti & Kue',
+    'Soft Milk Bun': 'Roti & Kue',
+    'Roti Bakar Cokelat Keju': 'Roti & Kue',
+    'Glazed Donut Box (3pcs)': 'Roti & Kue',
+    'Choco Donut': 'Roti & Kue',
+    'Dark Choco Brownies': 'Roti & Kue',
+    'Fudgy Choco Brownies': 'Roti & Kue',
+    'Red Velvet Slice Cake': 'Roti & Kue',
+    'Vanilla Cone': 'Dessert',
+    'Fluffy Berry Pancake': 'Dessert',
+    'Martabak Manis Mini': 'Dessert',
+    'Cheese Cake Slice': 'Dessert',
+    'Sate Ayam Bumbu Kacang': 'Nusantara',
+    'Nasi Rendang + Telur Balado': 'Nusantara',
+    'Udang Saus Padang': 'Nusantara',
+    'Gurame Asam Manis': 'Nusantara',
+    'Nasi Telur Dadar Sambal': 'Nusantara',
+    'Soto Ayam Lamongan': 'Nusantara',
+    'Ayam Geprek Sambal Bawang': 'Ayam & Bebek',
+    'Ayam Geprek Sambal Matah': 'Ayam & Bebek',
+    'Ayam Bakar Kremes': 'Ayam & Bebek',
+    'Nasi Telur Krispi Sambal': 'Ayam & Bebek',
+    'Soto Ayam Kampung': 'Ayam & Bebek',
+    'Mie Ayam Bakso Urat': 'Mie & Bakso',
+    'Bakso Kuah Kaldu Spesial': 'Mie & Bakso',
+    'Mie Pedas Manis': 'Mie & Bakso',
+    'Pangsit Goreng Udang': 'Mie & Bakso',
+    'Chicken Katsu Curry Bowl': 'Jepang',
+    'Tonkotsu Ramen Spesial': 'Jepang',
+    'Salmon Nigiri Set (6pcs)': 'Jepang',
+    'Pan-Seared Gyoza (5pcs)': 'Jepang',
+    'Spicy Tteokbokki + Odeng': 'Korea',
+    'K-Chicken Yangnyeom': 'Korea',
+    'Ramyeon Keju Telur': 'Korea',
+    'Kimbap Beef': 'Korea',
+  };
+
   // 55 produk unik: nama -> kategori + daftar outlet yang menjualnya (dibuat sekali).
   let _productIndex = null;
   function getProductIndex() {
     if (_productIndex) return _productIndex;
-    const catOf = {};
-    Object.keys(CATEGORY_TEMPLATES).forEach(c => CATEGORY_TEMPLATES[c].forEach(i => { if (!catOf[i.n]) catOf[i.n] = c; }));
+    const catOf = PRODUCT_CATEGORY;
     const idx = {};
     generateOutlets().forEach(o => {
       getOutletMenu(o).forEach(m => {
