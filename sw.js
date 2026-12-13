@@ -1,4 +1,4 @@
-const CACHE = "pesanin-v12";
+const CACHE = "pesanin-v13";
 const SHELL = ["./", "./index.html", "./404.html", "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {
